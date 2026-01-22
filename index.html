@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Wydatki">
+    <meta name="application-name" content="Analiza Wydatków">
+    <meta name="description" content="Aplikacja PWA do zarządzania finansami osobistymi - śledzenie wydatków, dochodów i analityka">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="msapplication-TileColor" content="#4F46E5">
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <title>Analiza Wydatków - PWA</title>
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-72x72.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192x192.png">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/transactions.css">
+    <link rel="stylesheet" href="css/transfers.css">
+    <link rel="stylesheet" href="css/tools.css">
+    <link rel="stylesheet" href="css/reports.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/pwa.css">
+
+    <!-- External Resources -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Ekran startowy -->
+        <div id="authScreen" class="screen">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1>Analiza Wydatków</h1>
+                    <p>Zarządzaj swoimi finansami łatwo i efektywnie</p>
+                </div>
+
+                <div class="start-app">
+                    <button onclick="startApp()" class="btn-start">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Rozpocznij</span>
+                    </button>
+                    <p class="app-info">
+                        Osobiste narzędzie do śledzenia dochodów i wydatków
+                        <br>Wszystkie dane są zapisywane w przeglądarce
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Główny ekran aplikacji --> 
+        <div id="mainScreen" class="screen hidden">
+            <!-- Menu boczne -->
+            <nav id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Finanse</h2>
+                    <button id="menuToggle" class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" onclick="showTab('transactions')" class="menu-item active">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transakcje</span>
+                    </a></li>
+                    <li><a href="#" onclick="showTab('transfers')" class="menu-item">
+                        <i class="fas fa-arrow-right-arrow-left"></i>
+                        <span>Przelewy</span>
+                    </a></li>
+                    <li><a href="#" onclick="showTab('tools')" class="menu-item">
+                        <i class="fas fa-tools"></i>
+                        <span>Narzędzia</span>
+                    </a></li>
+                    <li><a href="#" onclick="showTab('reports')" class="menu-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Raporty</span>
+                    </a></li>
+                    <li><a href="#" onclick="showTab('settings')" class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Ustawienia</span>
+                    </a></li>
+                    <li><a href="#" onclick="showTab('profile')" class="menu-item">
+                        <i class="fas fa-user"></i>
+                        <span>Profil</span>
+                    </a></li>
+                </ul>
+                <div class="sidebar-footer">
+                    <button onclick="logout()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Wyloguj</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Główna zawartość -->
+            <main class="main-content">
+                <div id="tabContent"></div>
+            </main>
+
+            <!-- Ukryte szablony -->
+            <div style="display: none;">
+                <!-- Transactions Template -->
+                <div id="template-transactions">
+                    <div class="tab-header">
+                        <h1>Transakcje</h1>
+                        <button onclick="openSidePanel('addTransaction', 'Dodaj transakcję')" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> <span>Dodaj transakcję</span>
+                        </button>
+                    </div>
+
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <div class="card-icon income">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Przychody</h3>
+                                <p class="amount income" id="totalIncome">0 zł</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon expense">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Wydatki</h3>
+                                <p class="amount expense" id="totalExpenses">0 zł</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon balance">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Saldo</h3>
+                                <p class="amount" id="totalBalance">0 zł</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transaction-filters">
+                        <input type="text" id="searchTransactions" placeholder="Szukaj transakcji..." onkeyup="filterTransactions()">
+                        <select id="filterCategory" onchange="filterTransactions()">
+                            <option value="">Wszystkie kategorie</option>
+                        </select>
+                        <select id="filterAccount" onchange="filterTransactions()">
+                            <option value="">Wszystkie konta</option>
+                        </select>
+                    </div>
+
+                    <div class="transactions-list">
+                        <div class="transactions-header">
+                            <h3>Historia transakcji</h3>
+                        </div>
+                        <div id="transactionsList" class="transactions-container">
+                            <!-- Transakcje będą dodawane dynamicznie -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transfers Template -->
+                <div id="template-transfers">
+                    <div class="tab-header">
+                        <h1>Przelewy między kontami</h1>
+                        <button onclick="openSidePanel('addTransfer', 'Nowy przelew')" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> <span>Nowy przelew</span>
+                        </button>
+                    </div>
+
+                    <div class="transfers-list">
+                        <div id="transfersList" class="transfers-container">
+                            <!-- Przelewy będą dodawane dynamicznie -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools Template -->
+                <div id="template-tools">
+                    <div class="tab-header">
+                        <h1 data-i18n="tools.title">Narzędzia</h1>
+                    </div>
+
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <i class="fas fa-bell"></i>
+                            <h3 data-i18n="tools.notifications">Powiadomienia</h3>
+                            <p data-i18n="tools.notifications_desc">Włącz powiadomienia o wydatkach i przypomnienia</p>
+                            <button onclick="pwa.requestNotificationPermission().then(granted => pwa.showToast(granted ? 'Powiadomienia włączone!' : 'Brak pozwolenia'))" class="btn btn-secondary">
+                                <i class="fas fa-bell"></i> <span data-i18n="tools.notifications_btn">Włącz powiadomienia</span>
+                            </button>
+                        </div>
+                        <div class="tool-card">
+                            <i class="fas fa-download"></i>
+                            <h3 data-i18n="tools.export">Eksport danych</h3>
+                            <p data-i18n="tools.export_desc">Eksportuj dane finansowe do analizy lub kopii zapasowej</p>
+                            <button onclick="openSidePanel('exportData', i18n.t('tools.export'))" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> <span data-i18n="tools.export_btn">Eksportuj</span>
+                            </button>
+                        </div>
+                        <div class="tool-card">
+                            <i class="fas fa-upload"></i>
+                            <h3 data-i18n="tools.import">Import danych</h3>
+                            <p data-i18n="tools.import_desc">Importuj transakcje z plików CSV</p>
+                            <button onclick="openSidePanel('importData', i18n.t('tools.import'))" class="btn btn-secondary">
+                                <i class="fas fa-upload"></i> <span data-i18n="tools.import_btn">Importuj</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Template -->
+                <div id="template-reports">
+                    <div class="tab-header">
+                        <h1>Raporty i analityka</h1>
+                    </div>
+
+                    <div class="period-selector">
+                        <div class="period-tabs">
+                            <button class="period-tab active" onclick="changePeriod('month')" data-period="month">Miesiąc</button>
+                            <button class="period-tab" onclick="changePeriod('quarter')" data-period="quarter">Kwartał</button>
+                            <button class="period-tab" onclick="changePeriod('year')" data-period="year">Rok</button>
+                            <button class="period-tab" onclick="changePeriod('all')" data-period="all">Cały czas</button>
+                        </div>
+                    </div>
+
+                    <div class="report-summary">
+                        <div class="summary-card">
+                            <div class="summary-value income" id="reportIncome">0 zł</div>
+                            <div class="summary-label">Przychody za okres</div>
+                            <div class="trend-indicator up" id="incomeTrend">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+0%</span>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-value expense" id="reportExpenses">0 zł</div>
+                            <div class="summary-label">Wydatki za okres</div>
+                            <div class="trend-indicator down" id="expensesTrend">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>+0%</span>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-value savings" id="reportSavings">0 zł</div>
+                            <div class="summary-label">Oszczędności</div>
+                            <div class="trend-indicator neutral" id="savingsTrend">
+                                <i class="fas fa-minus"></i>
+                                <span>0%</span>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-value" id="reportTransactions">0</div>
+                            <div class="summary-label">Transakcji</div>
+                            <div class="trend-indicator neutral" id="transactionsTrend">
+                                <i class="fas fa-minus"></i>
+                                <span>0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reports-container">
+                        <div class="chart-container">
+                            <h3>Wydatki według kategorii</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="categoryChart" class="chart-canvas"></canvas>
+                            </div>
+                            <div class="chart-legend" id="categoryLegend"></div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3>Dynamika przychodów i wydatków</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="incomeExpenseChart" class="chart-canvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="category-breakdown">
+                        <div class="breakdown-card">
+                            <div class="breakdown-header">
+                                <h4>Top kategorie wydatków</h4>
+                                <div class="breakdown-total" id="totalCategoryExpenses">0 zł</div>
+                            </div>
+                            <div class="breakdown-list" id="categoryBreakdown">
+                                <!-- Kategorie będą dodawane dynamicznie -->
+                            </div>
+                        </div>
+
+                        <div class="breakdown-card">
+                            <div class="breakdown-header">
+                                <h4>Wydatki według kont</h4>
+                                <div class="breakdown-total" id="totalAccountExpenses">0 zł</div>
+                            </div>
+                            <div class="breakdown-list" id="accountBreakdown">
+                                <!-- Konta będą dodawane dynamicznie -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Template -->
+                <div id="template-settings">
+                    <div class="tab-header">
+                        <h1>Ustawienia</h1>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3><i class="fas fa-palette"></i> <span>Motyw</span></h3>
+                            <div class="theme-selector">
+                                <label>
+                                    <div class="theme-preview light"></div>
+                                    <input type="radio" name="theme" value="light" checked onchange="changeTheme('light')">
+                                    <span>Jasny</span>
+                                </label>
+                                <label>
+                                    <div class="theme-preview dark"></div>
+                                    <input type="radio" name="theme" value="dark" onchange="changeTheme('dark')">
+                                    <span>Ciemny</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3><i class="fas fa-tags"></i> <span>Kategorie</span></h3>
+                            <div class="setting-content">
+                                <div id="categoriesList" class="items-list">
+                                    <!-- Kategorie będą dodawane dynamicznie -->
+                                </div>
+                                <button onclick="openSidePanel('addCategory', 'Dodaj kategorię')" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> <span>Dodaj kategorię</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3><i class="fas fa-credit-card"></i> <span>Konta</span></h3>
+                            <div class="setting-content">
+                                <div id="accountsList" class="items-list">
+                                    <!-- Konta będą dodawane dynamicznie -->
+                                </div>
+                                <button onclick="openSidePanel('addAccount', 'Dodaj konto')" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> <span>Dodaj konto</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Template -->
+                <div id="template-profile">
+                    <div class="tab-header">
+                        <h1>Profil</h1>
+                    </div>
+
+                    <div class="profile-container">
+                        <div class="profile-section profile-stats">
+                            <h3><i class="fas fa-chart-line"></i> <span>Statystyki</span></h3>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-icon transactions">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </div>
+                                    <div class="stat-value" id="totalTransactions">0</div>
+                                    <div class="stat-label">Wszystkich transakcji</div>
+                                    <div class="stat-trend neutral" id="transactionsTrend">
+                                        <i class="fas fa-minus"></i>
+                                        <span>0 <span>w tym miesiącu</span></span>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-icon spent">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </div>
+                                    <div class="stat-value" id="totalSpent">0 zł</div>
+                                    <div class="stat-label">Wydano łącznie</div>
+                                    <div class="stat-trend down" id="spentTrend">
+                                        <i class="fas fa-arrow-down"></i>
+                                        <span>0 zł <span>w tym miesiącu</span></span>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-icon category">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <div class="stat-value" id="favoriteCategory">-</div>
+                                    <div class="stat-label">Ulubiona kategoria</div>
+                                    <div class="stat-trend neutral" id="categoryTrend">
+                                        <i class="fas fa-minus"></i>
+                                        <span>0 <span>transakcji</span></span>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-icon savings">
+                                        <i class="fas fa-piggy-bank"></i>
+                                    </div>
+                                    <div class="stat-value" id="monthlySavings">0 zł</div>
+                                    <div class="stat-label">Oszczędności miesięczne</div>
+                                    <div class="stat-trend up" id="savingsTrend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>Średnie oszczędności</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-section profile-settings">
+                            <h3><i class="fas fa-user-cog"></i> <span>Ustawienia profilu</span></h3>
+                            <div class="profile-avatar">
+                                <div class="avatar" id="userAvatar">
+                                    <span id="avatarInitials">U</span>
+                                </div>
+                                <div class="avatar-info">
+                                    <h4 id="userName">Użytkownik</h4>
+                                    <p id="userEmail">user@example.com</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileName">Imię:</label>
+                                <input type="text" id="profileName" onblur="updateProfileData()">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmail">Email:</label>
+                                <input type="email" id="profileEmail" onblur="updateProfileData()">
+                            </div>
+                            <button onclick="saveProfileSettings()" class="btn btn-primary" id="saveProfileBtn">
+                                <i class="fas fa-save"></i> <span>Zapisz zmiany</span>
+                            </button>
+                        </div>
+
+                        <div class="profile-section profile-security">
+                            <h3><i class="fas fa-shield-alt"></i> <span>Bezpieczeństwo</span></h3>
+
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <div class="security-icon">
+                                        <i class="fas fa-key"></i>
+                                    </div>
+                                    <div class="security-details">
+                                        <h4>Zmień hasło</h4>
+                                        <p>Zaktualizuj hasło, aby zabezpieczyć konto</p>
+                                    </div>
+                                </div>
+                                <button onclick="openSidePanel('changePassword', 'Zmień hasło')" class="btn btn-secondary">
+                                    <i class="fas fa-edit"></i> <span>Zmień</span>
+                                </button>
+                            </div>
+
+                            <div class="danger-zone">
+                                <h4><i class="fas fa-exclamation-triangle"></i> <span>Strefa niebezpieczna</span></h4>
+                                <p>Działania w tej strefie są nieodwracalne. Zachowaj ostrożność.</p>
+                                <button onclick="confirmDeleteAllData()" class="btn btn-danger">
+                                    <i class="fas fa-trash"></i> <span>Usuń wszystkie dane</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="profile-section activity-section">
+                            <h3><i class="fas fa-history"></i> <span>Ostatnia aktywność</span></h3>
+                            <div class="activity-timeline" id="activityTimeline">
+                                <!-- Aktywność będzie dodawana dynamicznie -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel boczny dla formularzy -->
+            <div id="sidePanel" class="side-panel">
+                <div class="side-panel-content">
+                    <div class="side-panel-header">
+                        <h2 id="sidePanelTitle">Tytuł</h2>
+                        <button onclick="closeSidePanel()" class="close-btn">&times;</button>
+                    </div>
+                    <div id="sidePanelBody" class="side-panel-body">
+                        <!-- Zawartość będzie ładowana dynamicznie -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script src="js/storage.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/transfers.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/pwa.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

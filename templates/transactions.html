@@ -1,0 +1,55 @@
+<div class="tab-header">
+    <h1>Transakcje</h1>
+    <button onclick="openSidePanel('addTransaction', 'Dodaj transakcję')" class="btn btn-primary">
+        <i class="fas fa-plus"></i> <span>Dodaj transakcję</span>
+    </button>
+</div>
+
+<div class="dashboard-cards">
+    <div class="card">
+        <div class="card-icon income">
+            <i class="fas fa-arrow-up"></i>
+        </div>
+        <div class="card-content">
+            <h3>Przychody</h3>
+            <p class="amount income" id="totalIncome">0 zł</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-icon expense">
+            <i class="fas fa-arrow-down"></i>
+        </div>
+        <div class="card-content">
+            <h3>Wydatki</h3>
+            <p class="amount expense" id="totalExpenses">0 zł</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-icon balance">
+            <i class="fas fa-wallet"></i>
+        </div>
+        <div class="card-content">
+            <h3>Saldo</h3>
+            <p class="amount" id="totalBalance">0 zł</p>
+        </div>
+    </div>
+</div>
+
+<div class="transaction-filters">
+    <input type="text" id="searchTransactions" placeholder="Szukaj transakcji..." onkeyup="filterTransactions()">
+    <select id="filterCategory" onchange="filterTransactions()">
+        <option value="">Wszystkie kategorie</option>
+    </select>
+    <select id="filterAccount" onchange="filterTransactions()">
+        <option value="">Wszystkie konta</option>
+    </select>
+</div>
+
+<div class="transactions-list">
+    <div class="transactions-header">
+        <h3>Historia transakcji</h3>
+    </div>
+    <div id="transactionsList" class="transactions-container">
+        <!-- Transakcje będą dodawane dynamicznie -->
+    </div>
+</div>

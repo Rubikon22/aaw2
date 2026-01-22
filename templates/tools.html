@@ -1,0 +1,31 @@
+<div class="tab-header">
+    <h1 data-i18n="tools.title">Narzędzia</h1>
+</div>
+
+<div class="tools-grid">
+    <!-- Powiadomienia - natywna funkcja -->
+    <div class="tool-card">
+        <i class="fas fa-bell"></i>
+        <h3 data-i18n="tools.notifications">Powiadomienia</h3>
+        <p data-i18n="tools.notifications_desc">Włącz powiadomienia o wydatkach i przypomnienia</p>
+        <button onclick="pwa.requestNotificationPermission().then(granted => pwa.showToast(granted ? 'Powiadomienia włączone!' : 'Brak pozwolenia'))" class="btn btn-secondary">
+            <i class="fas fa-bell"></i> <span data-i18n="tools.notifications_btn">Włącz powiadomienia</span>
+        </button>
+    </div>
+    <div class="tool-card">
+        <i class="fas fa-download"></i>
+        <h3 data-i18n="tools.export">Eksport danych</h3>
+        <p data-i18n="tools.export_desc">Eksportuj dane finansowe do analizy lub kopii zapasowej</p>
+        <button onclick="openSidePanel('exportData', i18n.t('tools.export'))" class="btn btn-secondary">
+            <i class="fas fa-download"></i> <span data-i18n="tools.export_btn">Eksportuj</span>
+        </button>
+    </div>
+    <div class="tool-card">
+        <i class="fas fa-upload"></i>
+        <h3 data-i18n="tools.import">Import danych</h3>
+        <p data-i18n="tools.import_desc">Importuj transakcje z plików CSV</p>
+        <button onclick="openSidePanel('importData', i18n.t('tools.import'))" class="btn btn-secondary">
+            <i class="fas fa-upload"></i> <span data-i18n="tools.import_btn">Importuj</span>
+        </button>
+    </div>
+</div>

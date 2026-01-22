@@ -1,0 +1,434 @@
+/**
+ * Styl PWA - Progressive Web App
+ *
+ * Zawiera style dla:
+ * - Wskaźnika offline
+ * - Przycisku instalacji
+ * - Powiadomienia o aktualizacji
+ * - Modalu kamery
+ * - Toastów
+ */
+
+/* ==========================================
+   WSKAŹNIK OFFLINE
+   ========================================== */
+
+.offline-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #EF4444, #DC2626);
+    color: white;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    z-index: 10000;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.offline-indicator.visible {
+    transform: translateY(0);
+}
+
+.offline-indicator i {
+    font-size: 1rem;
+}
+
+/* Dostosowanie głównego layoutu gdy offline */
+body.offline #mainScreen {
+    padding-top: 40px;
+}
+
+/* ==========================================
+   PRZYCISK INSTALACJI
+   ========================================== */
+
+.install-btn {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    margin-top: 1rem;
+    background: linear-gradient(135deg, #10B981, #059669);
+    border: none;
+    border-radius: var(--border-radius-lg, 12px);
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.install-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.install-btn:active {
+    transform: translateY(0);
+}
+
+.install-btn i {
+    font-size: 1.2rem;
+}
+
+/* ==========================================
+   POWIADOMIENIE O AKTUALIZACJI
+   ========================================== */
+
+.update-notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 9999;
+    animation: slideUp 0.3s ease;
+}
+
+.update-notification p {
+    margin: 0;
+    font-weight: 500;
+    color: #1F2937;
+}
+
+.update-notification button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.update-notification button:first-of-type {
+    background: var(--primary-color, #4F46E5);
+    color: white;
+}
+
+.update-notification button:last-of-type {
+    background: #E5E7EB;
+    color: #4B5563;
+}
+
+.update-notification button:hover {
+    transform: scale(1.05);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* ==========================================
+   MODAL KAMERY
+   ========================================== */
+
+.camera-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.camera-container {
+    width: 100%;
+    max-width: 600px;
+    background: #1F2937;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 1rem;
+}
+
+.camera-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: #111827;
+    color: white;
+}
+
+.camera-header h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.close-camera {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.2s;
+}
+
+.close-camera:hover {
+    color: #EF4444;
+}
+
+.camera-preview {
+    position: relative;
+    background: black;
+    aspect-ratio: 4/3;
+}
+
+.camera-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.scan-area {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    right: 10%;
+    bottom: 10%;
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+}
+
+.scan-area::before {
+    content: 'Umieść paragon w ramce';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.camera-controls {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #111827;
+}
+
+.camera-controls .btn {
+    flex: 1;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.capture-btn {
+    background: var(--primary-color, #4F46E5) !important;
+    color: white !important;
+}
+
+.capture-btn:hover {
+    background: #4338CA !important;
+}
+
+.camera-result {
+    padding: 1rem;
+}
+
+.camera-result img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.result-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.result-actions .btn {
+    flex: 1;
+    padding: 0.75rem;
+}
+
+/* ==========================================
+   TOAST
+   ========================================== */
+
+.pwa-toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1F2937;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    z-index: 10002;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: all 0.3s ease;
+    max-width: 90%;
+    text-align: center;
+}
+
+.pwa-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================
+   SKANER PARAGONU W PANELU BOCZNYM
+   ========================================== */
+
+.receipt-scanner-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.receipt-scanner-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+}
+
+#receiptPreview {
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+    display: none;
+}
+
+#receiptPreview img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   RESPONSYWNOŚĆ
+   ========================================== */
+
+@media (max-width: 768px) {
+    .camera-container {
+        margin: 0;
+        border-radius: 0;
+        max-width: none;
+        height: 100%;
+    }
+
+    .camera-preview {
+        aspect-ratio: auto;
+        flex: 1;
+    }
+
+    .camera-modal {
+        align-items: stretch;
+    }
+
+    .update-notification {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        transform: none;
+        flex-direction: column;
+    }
+
+    .update-notification button {
+        width: 100%;
+    }
+
+    .offline-indicator {
+        font-size: 0.75rem;
+        padding: 0.5rem;
+    }
+}
+
+/* ==========================================
+   ANIMACJE
+   ========================================== */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.capture-btn:active {
+    animation: pulse 0.2s ease;
+}
+
+/* ==========================================
+   CIEMNY MOTYW
+   ========================================== */
+
+[data-theme="dark"] .update-notification {
+    background: #374151;
+}
+
+[data-theme="dark"] .update-notification p {
+    color: white;
+}
+
+[data-theme="dark"] .update-notification button:last-of-type {
+    background: #4B5563;
+    color: white;
+}
+
+[data-theme="dark"] .pwa-toast {
+    background: #374151;
+}

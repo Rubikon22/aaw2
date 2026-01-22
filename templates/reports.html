@@ -1,0 +1,86 @@
+<div class="tab-header">
+    <h1>Raporty i analityka</h1>
+</div>
+
+<div class="period-selector">
+    <div class="period-tabs">
+        <button class="period-tab active" onclick="changePeriod('month')" data-period="month">Miesiąc</button>
+        <button class="period-tab" onclick="changePeriod('quarter')" data-period="quarter">Kwartał</button>
+        <button class="period-tab" onclick="changePeriod('year')" data-period="year">Rok</button>
+        <button class="period-tab" onclick="changePeriod('all')" data-period="all">Cały czas</button>
+    </div>
+</div>
+
+<div class="report-summary">
+    <div class="summary-card">
+        <div class="summary-value income" id="reportIncome">0 zł</div>
+        <div class="summary-label">Przychody za okres</div>
+        <div class="trend-indicator up" id="incomeTrend">
+            <i class="fas fa-arrow-up"></i>
+            <span>+0%</span>
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-value expense" id="reportExpenses">0 zł</div>
+        <div class="summary-label">Wydatki za okres</div>
+        <div class="trend-indicator down" id="expensesTrend">
+            <i class="fas fa-arrow-down"></i>
+            <span>+0%</span>
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-value savings" id="reportSavings">0 zł</div>
+        <div class="summary-label">Oszczędności</div>
+        <div class="trend-indicator neutral" id="savingsTrend">
+            <i class="fas fa-minus"></i>
+            <span>0%</span>
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-value" id="reportTransactions">0</div>
+        <div class="summary-label">Transakcji</div>
+        <div class="trend-indicator neutral" id="transactionsTrend">
+            <i class="fas fa-minus"></i>
+            <span>0%</span>
+        </div>
+    </div>
+</div>
+
+<div class="reports-container">
+    <div class="chart-container">
+        <h3>Wydatki według kategorii</h3>
+        <div class="chart-wrapper">
+            <canvas id="categoryChart" class="chart-canvas"></canvas>
+        </div>
+        <div class="chart-legend" id="categoryLegend"></div>
+    </div>
+
+    <div class="chart-container">
+        <h3>Dynamika przychodów i wydatków</h3>
+        <div class="chart-wrapper">
+            <canvas id="incomeExpenseChart" class="chart-canvas"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="category-breakdown">
+    <div class="breakdown-card">
+        <div class="breakdown-header">
+            <h4>Top kategorie wydatków</h4>
+            <div class="breakdown-total" id="totalCategoryExpenses">0 zł</div>
+        </div>
+        <div class="breakdown-list" id="categoryBreakdown">
+            <!-- Kategorie będą dodawane dynamicznie -->
+        </div>
+    </div>
+
+    <div class="breakdown-card">
+        <div class="breakdown-header">
+            <h4>Wydatki według kont</h4>
+            <div class="breakdown-total" id="totalAccountExpenses">0 zł</div>
+        </div>
+        <div class="breakdown-list" id="accountBreakdown">
+            <!-- Konta będą dodawane dynamicznie -->
+        </div>
+    </div>
+</div>

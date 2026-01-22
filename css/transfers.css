@@ -1,0 +1,136 @@
+/* Style zakładki przelewów */
+.transfers-container {
+    background: var(--bg-primary);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.transfer-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.transfer-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.transfer-item:last-child {
+    border-bottom: none;
+}
+
+.transfer-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+}
+
+.transfer-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--info-color), #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+}
+
+.transfer-details h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.transfer-accounts {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.transfer-accounts .account-from {
+    color: var(--danger-color);
+    font-weight: 500;
+}
+
+.transfer-accounts .account-to {
+    color: var(--success-color);
+    font-weight: 500;
+}
+
+.transfer-amount {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--info-color);
+    text-align: right;
+}
+
+.transfer-date {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-top: 0.25rem;
+}
+
+.transfer-form {
+    max-width: 500px;
+}
+
+.transfer-preview {
+    background: var(--bg-tertiary);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.transfer-preview h4 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.transfer-preview-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 500;
+}
+
+.preview-accounts {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.preview-amount {
+    font-size: 1.1rem;
+    color: var(--info-color);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .transfer-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .transfer-amount {
+        text-align: left;
+    }
+    
+    .transfer-preview-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}

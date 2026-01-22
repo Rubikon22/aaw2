@@ -1,0 +1,117 @@
+<div class="tab-header">
+    <h1>Profil</h1>
+</div>
+
+<div class="profile-container">
+    <div class="profile-section profile-stats">
+        <h3><i class="fas fa-chart-line"></i> <span>Statystyki</span></h3>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon transactions">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="stat-value" id="totalTransactions">0</div>
+                <div class="stat-label">Wszystkich transakcji</div>
+                <div class="stat-trend neutral" id="transactionsTrend">
+                    <i class="fas fa-minus"></i>
+                    <span>0 <span>w tym miesiącu</span></span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon spent">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="stat-value" id="totalSpent">0 zł</div>
+                <div class="stat-label">Wydano łącznie</div>
+                <div class="stat-trend down" id="spentTrend">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>0 zł <span>w tym miesiącu</span></span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon category">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="stat-value" id="favoriteCategory">-</div>
+                <div class="stat-label">Ulubiona kategoria</div>
+                <div class="stat-trend neutral" id="categoryTrend">
+                    <i class="fas fa-minus"></i>
+                    <span>0 <span>transakcji</span></span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon savings">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <div class="stat-value" id="monthlySavings">0 zł</div>
+                <div class="stat-label">Oszczędności miesięczne</div>
+                <div class="stat-trend up" id="savingsTrend">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Średnie oszczędności</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-section profile-settings">
+        <h3><i class="fas fa-user-cog"></i> <span>Ustawienia profilu</span></h3>
+        <div class="profile-avatar">
+            <div class="avatar" id="userAvatar">
+                <span id="avatarInitials">U</span>
+            </div>
+            <div class="avatar-info">
+                <h4 id="userName">Użytkownik</h4>
+                <p id="userEmail">user@example.com</p>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="profileName">Imię:</label>
+            <input type="text" id="profileName" onblur="updateProfileData()">
+        </div>
+        <div class="form-group">
+            <label for="profileEmail">Email:</label>
+            <input type="email" id="profileEmail" onblur="updateProfileData()">
+        </div>
+        <button onclick="saveProfileSettings()" class="btn btn-primary" id="saveProfileBtn">
+            <i class="fas fa-save"></i> <span>Zapisz zmiany</span>
+        </button>
+    </div>
+
+    <div class="profile-section profile-security">
+        <h3><i class="fas fa-shield-alt"></i> <span>Bezpieczeństwo</span></h3>
+
+        <div class="security-item">
+            <div class="security-info">
+                <div class="security-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <div class="security-details">
+                    <h4>Zmień hasło</h4>
+                    <p>Zaktualizuj hasło, aby zabezpieczyć konto</p>
+                </div>
+            </div>
+            <button onclick="openSidePanel('changePassword', 'Zmień hasło')" class="btn btn-secondary">
+                <i class="fas fa-edit"></i> <span>Zmień</span>
+            </button>
+        </div>
+
+        <div class="danger-zone">
+            <h4><i class="fas fa-exclamation-triangle"></i> <span>Strefa niebezpieczna</span></h4>
+            <p>Działania w tej strefie są nieodwracalne. Zachowaj ostrożność.</p>
+            <button onclick="confirmDeleteAllData()" class="btn btn-danger">
+                <i class="fas fa-trash"></i> <span>Usuń wszystkie dane</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="profile-section activity-section">
+        <h3><i class="fas fa-history"></i> <span>Ostatnia aktywność</span></h3>
+        <div class="activity-timeline" id="activityTimeline">
+            <!-- Aktywność będzie dodawana dynamicznie -->
+        </div>
+    </div>
+</div>

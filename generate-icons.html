@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Generowanie ikon PWA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .icon-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .icon-item {
+            text-align: center;
+        }
+        .icon-item canvas {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .icon-item a {
+            display: block;
+            margin-top: 5px;
+            color: #4F46E5;
+        }
+        button {
+            background: #4F46E5;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #4338CA;
+        }
+        h1 { color: #4F46E5; }
+        .instructions {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Generator ikon PWA</h1>
+
+    <div class="instructions">
+        <h3>Instrukcja:</h3>
+        <ol>
+            <li>Kliknij "Generuj ikony"</li>
+            <li>Kliknij prawym przyciskiem na każdą ikonę i wybierz "Zapisz obraz jako..."</li>
+            <li>Zapisz w folderze <code>icons/</code> z odpowiednią nazwą (np. icon-192x192.png)</li>
+        </ol>
+    </div>
+
+    <button onclick="generateIcons()">Generuj ikony</button>
+    <button onclick="downloadAll()">Pobierz wszystkie</button>
+
+    <div class="icon-preview" id="preview"></div>
+
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const scale = size / 512;
+
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#4F46E5');
+            gradient.addColorStop(1, '#7C3AED');
+
+            // Draw circle background
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size * 0.47, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Wallet body
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            roundRect(ctx, 100*scale, 180*scale, 280*scale, 180*scale, 20*scale);
+
+            // Wallet flap
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.beginPath();
+            ctx.moveTo(100*scale, 200*scale);
+            ctx.lineTo(100*scale, 160*scale);
+            ctx.quadraticCurveTo(100*scale, 140*scale, 120*scale, 140*scale);
+            ctx.lineTo(360*scale, 140*scale);
+            ctx.quadraticCurveTo(380*scale, 140*scale, 380*scale, 160*scale);
+            ctx.lineTo(380*scale, 180*scale);
+            ctx.fill();
+
+            // Card slot
+            ctx.fillStyle = '#4F46E5';
+            roundRect(ctx, 300*scale, 240*scale, 60*scale, 60*scale, 10*scale);
+
+            // Chart bars
+            ctx.fillStyle = 'rgba(79, 70, 229, 0.8)';
+            roundRect(ctx, 140*scale, 280*scale, 30*scale, 60*scale, 5*scale);
+            roundRect(ctx, 180*scale, 250*scale, 30*scale, 90*scale, 5*scale);
+            roundRect(ctx, 220*scale, 220*scale, 30*scale, 120*scale, 5*scale);
+
+            // Coin
+            ctx.fillStyle = '#FCD34D';
+            ctx.beginPath();
+            ctx.arc(400*scale, 140*scale, 50*scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 4*scale;
+            ctx.beginPath();
+            ctx.arc(400*scale, 140*scale, 35*scale, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Dollar sign
+            ctx.fillStyle = '#F59E0B';
+            ctx.font = `bold ${40*scale}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('$', 400*scale, 145*scale);
+        }
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function generateIcons() {
+            const preview = document.getElementById('preview');
+            preview.innerHTML = '';
+
+            sizes.forEach(size => {
+                const item = document.createElement('div');
+                item.className = 'icon-item';
+
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                canvas.id = `icon-${size}`;
+
+                drawIcon(canvas, size);
+
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/png');
+                link.download = `icon-${size}x${size}.png`;
+                link.textContent = `icon-${size}x${size}.png`;
+
+                item.appendChild(canvas);
+                item.appendChild(link);
+                preview.appendChild(item);
+            });
+
+            // Generate shortcut icons
+            generateShortcutIcon('add', '+', 96);
+            generateShortcutIcon('reports', '📊', 96);
+        }
+
+        function generateShortcutIcon(name, symbol, size) {
+            const preview = document.getElementById('preview');
+            const item = document.createElement('div');
+            item.className = 'icon-item';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+
+            const ctx = canvas.getContext('2d');
+
+            // Background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#4F46E5');
+            gradient.addColorStop(1, '#7C3AED');
+
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size * 0.47, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Symbol
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.5}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(symbol, size/2, size/2);
+
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = `shortcut-${name}.png`;
+            link.textContent = `shortcut-${name}.png`;
+
+            item.appendChild(canvas);
+            item.appendChild(link);
+            preview.appendChild(item);
+        }
+
+        function downloadAll() {
+            generateIcons();
+            setTimeout(() => {
+                const links = document.querySelectorAll('.icon-item a');
+                links.forEach((link, index) => {
+                    setTimeout(() => link.click(), index * 200);
+                });
+            }, 500);
+        }
+
+        // Auto-generate on load
+        window.onload = generateIcons;
+    </script>
+</body>
+</html>
