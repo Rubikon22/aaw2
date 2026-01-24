@@ -8,7 +8,7 @@
         <i class="fas fa-bell"></i>
         <h3 data-i18n="tools.notifications">Powiadomienia</h3>
         <p data-i18n="tools.notifications_desc">Włącz powiadomienia o wydatkach i przypomnienia</p>
-        <button onclick="pwa.requestNotificationPermission().then(granted => pwa.showToast(granted ? 'Powiadomienia włączone!' : 'Brak pozwolenia'))" class="btn btn-secondary">
+        <button onclick="pwa.enableNotifications()" class="btn btn-secondary">
             <i class="fas fa-bell"></i> <span data-i18n="tools.notifications_btn">Włącz powiadomienia</span>
         </button>
     </div>

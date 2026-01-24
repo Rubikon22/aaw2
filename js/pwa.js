@@ -240,6 +240,26 @@ class PWA {
     }
 
     /**
+     * Włącz powiadomienia i wyślij testowe powiadomienie
+     */
+    async enableNotifications() {
+        const granted = await this.requestNotificationPermission();
+
+        if (granted) {
+            // Wyślij testowe powiadomienie
+            this.showLocalNotification(
+                'Powiadomienia włączone!',
+                'Wszystko działa poprawnie. Będziesz otrzymywać powiadomienia o wydatkach.'
+            );
+            this.showToast('Powiadomienia włączone!');
+        } else {
+            this.showToast('Brak pozwolenia na powiadomienia');
+        }
+
+        return granted;
+    }
+
+    /**
      * Pokaż lokalne powiadomienie
      */
     async showLocalNotification(title, body, options = {}) {
