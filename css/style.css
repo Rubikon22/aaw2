@@ -541,51 +541,6 @@ body {
     opacity: 1;
 }
 
-/* Dolna nawigacja mobilna */
-.mobile-nav {
-    display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--bg-primary);
-    border-top: 1px solid var(--border-color);
-    z-index: 1000;
-    padding: 0.5rem 0;
-    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0));
-}
-
-.mobile-nav-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem;
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.7rem;
-    transition: var(--transition);
-    gap: 0.25rem;
-}
-
-.mobile-nav-item i {
-    font-size: 1.25rem;
-}
-
-.mobile-nav-item span {
-    font-weight: 500;
-}
-
-.mobile-nav-item:hover,
-.mobile-nav-item.active {
-    color: var(--primary-color);
-}
-
-.mobile-nav-item.active i {
-    transform: scale(1.1);
-}
-
 /* Responsywność */
 @media (max-width: 768px) {
     .sidebar {
@@ -604,14 +559,9 @@ body {
         display: flex;
     }
 
-    .mobile-nav {
-        display: flex;
-    }
-
     .main-content {
         padding: 1rem;
         padding-top: 0;
-        padding-bottom: 80px; /* Miejsce dla dolnej nawigacji */
     }
 
     .tab-header {

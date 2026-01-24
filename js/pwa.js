@@ -526,12 +526,28 @@ class PWA {
                 const receiptPreview = document.getElementById('receiptPreview');
                 if (receiptPreview) {
                     receiptPreview.innerHTML = `
-                        <img src="${this.capturedImageData}" alt="Paragon">
-                        <button type="button" class="btn-remove-receipt" onclick="pwa.removeReceipt()">
+                        <div class="receipt-preview-image" onclick="pwa.openReceiptViewer(this.querySelector('img').src)">
+                            <img src="${this.capturedImageData}" alt="Paragon">
+                            <div class="receipt-preview-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <span>Kliknij aby powiększyć</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-remove-receipt" onclick="event.stopPropagation(); pwa.removeReceipt()">
                             <i class="fas fa-times"></i>
                         </button>
+                        <div class="receipt-status">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Zdjęcie paragonu dodane</span>
+                        </div>
                     `;
                     receiptPreview.style.display = 'block';
+
+                    // Zmień tekst przycisku skanera
+                    const scanText = document.getElementById('scanReceiptText');
+                    if (scanText) {
+                        scanText.textContent = 'Zmień zdjęcie';
+                    }
                 }
             }, 300);
         }
@@ -554,6 +570,12 @@ class PWA {
         const existingReceiptInput = document.getElementById('existingReceiptImage');
         if (existingReceiptInput) {
             existingReceiptInput.remove();
+        }
+
+        // Przywróć tekst przycisku skanera
+        const scanText = document.getElementById('scanReceiptText');
+        if (scanText) {
+            scanText.textContent = 'Skanuj paragon';
         }
 
         this.showToast('Zdjęcie paragonu usunięte');
@@ -623,6 +645,83 @@ class PWA {
         if (modal) {
             modal.remove();
         }
+    }
+
+    // ==========================================
+    // GALERIA (File Input API)
+    // ==========================================
+
+    /**
+     * Otwórz wybór zdjęcia z galerii
+     */
+    openGalleryPicker() {
+        const input = document.getElementById('galleryInput');
+        if (input) {
+            input.click();
+        }
+    }
+
+    /**
+     * Obsługa wybranego zdjęcia z galerii
+     */
+    handleGallerySelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        // Sprawdź czy to obraz
+        if (!file.type.startsWith('image/')) {
+            this.showToast('Wybierz plik obrazu');
+            return;
+        }
+
+        // Sprawdź rozmiar (max 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+            this.showToast('Zdjęcie jest za duże (max 5MB)');
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const imageData = e.target.result;
+            this.setReceiptFromGallery(imageData);
+        };
+        reader.onerror = () => {
+            this.showToast('Błąd wczytywania zdjęcia');
+        };
+        reader.readAsDataURL(file);
+
+        // Wyczyść input, aby można było wybrać ten sam plik ponownie
+        event.target.value = '';
+    }
+
+    /**
+     * Ustaw zdjęcie z galerii jako paragon
+     */
+    setReceiptFromGallery(imageData) {
+        this.currentReceiptImage = imageData;
+
+        const receiptPreview = document.getElementById('receiptPreview');
+        if (receiptPreview) {
+            receiptPreview.innerHTML = `
+                <div class="receipt-preview-image" onclick="pwa.openReceiptViewer(this.querySelector('img').src)">
+                    <img src="${imageData}" alt="Paragon">
+                    <div class="receipt-preview-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <span>Kliknij aby powiększyć</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-remove-receipt" onclick="event.stopPropagation(); pwa.removeReceipt()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="receipt-status">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Zdjęcie paragonu dodane</span>
+                </div>
+            `;
+            receiptPreview.style.display = 'block';
+        }
+
+        this.showToast('Zdjęcie z galerii dodane');
     }
 
     // ==========================================

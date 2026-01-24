@@ -130,16 +130,6 @@ class FinanceApp {
             activeMenuItem.classList.add('active');
         }
 
-        // Aktualizujemy aktywny stan w dolnej nawigacji mobilnej
-        document.querySelectorAll('.mobile-nav-item').forEach(item => {
-            item.classList.remove('active');
-        });
-
-        const activeMobileItem = document.querySelector(`.mobile-nav-item[data-tab="${tabName}"]`);
-        if (activeMobileItem) {
-            activeMobileItem.classList.add('active');
-        }
-
         // Ładujemy zawartość zakładki
         await this.loadTabContent(tabName);
 
@@ -352,15 +342,31 @@ class FinanceApp {
                     <label>Paragon:</label>
                     <div id="receiptPreview" class="receipt-preview" ${data && data.receiptImage ? '' : 'style="display: none;"'}>
                         ${data && data.receiptImage ? `
-                            <img src="${data.receiptImage}" alt="Paragon">
-                            <button type="button" class="btn-remove-receipt" onclick="pwa.removeReceipt()">
+                            <div class="receipt-preview-image" onclick="pwa.openReceiptViewer(this.querySelector('img').src)">
+                                <img src="${data.receiptImage}" alt="Paragon">
+                                <div class="receipt-preview-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span>Kliknij aby powiększyć</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-remove-receipt" onclick="event.stopPropagation(); pwa.removeReceipt()">
                                 <i class="fas fa-times"></i>
                             </button>
+                            <div class="receipt-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Zdjęcie paragonu dodane</span>
+                            </div>
                         ` : ''}
                     </div>
-                    <button type="button" onclick="pwa.openReceiptScanner()" class="btn btn-secondary btn-scanner">
-                        <i class="fas fa-camera"></i> Skanuj paragon
-                    </button>
+                    <div class="receipt-buttons">
+                        <button type="button" onclick="pwa.openReceiptScanner()" class="btn btn-secondary btn-receipt">
+                            <i class="fas fa-camera"></i> <span>Aparat</span>
+                        </button>
+                        <button type="button" onclick="pwa.openGalleryPicker()" class="btn btn-secondary btn-receipt">
+                            <i class="fas fa-images"></i> <span>Galeria</span>
+                        </button>
+                    </div>
+                    <input type="file" id="galleryInput" accept="image/*" style="display: none;" onchange="pwa.handleGallerySelect(event)">
                 </div>
 
                 <button type="submit" class="btn btn-primary">

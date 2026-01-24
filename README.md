@@ -23,12 +23,11 @@ Aplikacja PWA do śledzenia wydatków i dochodów. Działa w trybie offline, mo�
 ### Funkcje PWA
 - 📱 **Instalacja na urządzeniu** - działa jak natywna aplikacja
 - 🔌 **Tryb offline** - pełna funkcjonalność bez internetu
-- 📷 **Skaner paragonów** - robienie zdjęć przez kamerę z zapisem do transakcji
+- 📷 **Zdjęcia paragonów** - robienie zdjęć kamerą lub wybór z galerii
 - 🔔 **Powiadomienia** - przypomnienia o wydatkach
 - 🧾 **Podgląd paragonów** - miniatura w historii transakcji z możliwością powiększenia
 
 ### Interfejs mobilny
-- 📲 **Dolna nawigacja** - szybki dostęp do głównych sekcji
 - ☰ **Menu hamburger** - dostęp do pełnego menu bocznego
 - 📱 **Responsywny design** - optymalizacja dla urządzeń mobilnych
 
@@ -156,17 +155,24 @@ Service Worker używa różnych strategii dla różnych typów zasobów:
 
 ## Natywne funkcje urządzenia
 
-### 1. Kamera (MediaDevices API)
-- **Lokalizacja**: `js/pwa.js` - metody `openReceiptScanner()`, `startCamera()`, `captureReceipt()`, `openReceiptViewer()`
-- **Użycie**: Skanowanie paragonów przy dodawaniu transakcji
+### 1. Kamera i Galeria (MediaDevices API + File API)
+- **Lokalizacja**: `js/pwa.js` - metody `openReceiptScanner()`, `startCamera()`, `captureReceipt()`, `openGalleryPicker()`, `handleGallerySelect()`, `openReceiptViewer()`
+- **Użycie**: Dodawanie zdjęć paragonów przy transakcjach
 - **Funkcje**:
-  - Robienie zdjęć paragonów
+  - Robienie zdjęć paragonów kamerą
+  - Wybór zdjęcia z galerii urządzenia
   - Zapis zdjęcia wraz z transakcją (base64)
   - Podgląd miniatur w historii transakcji
   - Powiększenie paragonu w trybie pełnoekranowym
 - **Implementacja**:
   ```javascript
+  // Kamera
   navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+
+  // Galeria
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
   ```
 
 ### 2. Powiadomienia (Notifications API)
@@ -192,8 +198,7 @@ Service Worker używa różnych strategii dla różnych typów zasobów:
 
 Na urządzeniach mobilnych (szerokość < 768px):
 - **Górny header** - tytuł aplikacji + przycisk menu hamburger
-- **Dolna nawigacja** - 5 głównych zakładek (Transakcje, Przelewy, Narzędzia, Raporty, Więcej)
-- **Menu boczne** - pełna nawigacja z dostępem do profilu i wylogowania
+- **Menu boczne** - pełna nawigacja z dostępem do wszystkich sekcji, profilu i wylogowania
 
 ## Testowanie PWA
 
@@ -211,9 +216,10 @@ Na urządzeniach mobilnych (szerokość < 768px):
 - [ ] Responsywność na różnych urządzeniach
 - [ ] Powiadomienia działają
 - [ ] Kamera działa
+- [ ] Wybór zdjęcia z galerii działa
 - [ ] Paragony zapisują się z transakcjami
 - [ ] Podgląd paragonów w historii działa
-- [ ] Nawigacja mobilna działa poprawnie
+- [ ] Menu hamburger działa na mobile
 
 ## Autor
 

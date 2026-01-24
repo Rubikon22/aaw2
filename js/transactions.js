@@ -44,11 +44,14 @@ class TransactionsManager {
 
         // Miniatura paragonu (jeśli istnieje)
         const receiptThumbnail = transaction.receiptImage ? `
-            <div class="transaction-receipt" onclick="TransactionsManager.viewReceipt('${transaction.id}')" title="Pokaż paragon">
-                <img src="${transaction.receiptImage}" alt="Paragon">
-                <div class="receipt-overlay">
-                    <i class="fas fa-search-plus"></i>
+            <div class="transaction-receipt-container">
+                <div class="transaction-receipt" onclick="TransactionsManager.viewReceipt('${transaction.id}')" title="Kliknij aby powiększyć">
+                    <img src="${transaction.receiptImage}" alt="Paragon">
+                    <div class="receipt-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
                 </div>
+                <span class="receipt-label">Paragon</span>
             </div>
         ` : '';
 
@@ -63,7 +66,7 @@ class TransactionsManager {
                         <p>
                             <i class="${categoryIcon}"></i> ${categoryName} •
                             <i class="fas fa-credit-card"></i> ${accountName}
-                            ${transaction.receiptImage ? '<span class="receipt-badge"><i class="fas fa-receipt"></i></span>' : ''}
+                            ${transaction.receiptImage ? '<span class="receipt-badge"><i class="fas fa-camera"></i> Zdjęcie</span>' : ''}
                         </p>
                     </div>
                 </div>

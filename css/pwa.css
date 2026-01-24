@@ -358,6 +358,63 @@ body.offline #mainScreen {
     border-radius: 8px;
 }
 
+/* Klikalne podgląd zdjęcia paragonu */
+.receipt-preview-image {
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--border-color, #E5E7EB);
+    transition: all 0.3s ease;
+}
+
+.receipt-preview-image:hover {
+    border-color: var(--primary-color, #4F46E5);
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.receipt-preview-image img {
+    display: block;
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.receipt-preview-image:hover img {
+    transform: scale(1.02);
+}
+
+.receipt-preview-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(79, 70, 229, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    color: white;
+}
+
+.receipt-preview-image:hover .receipt-preview-overlay {
+    opacity: 1;
+}
+
+.receipt-preview-overlay i {
+    font-size: 2rem;
+}
+
+.receipt-preview-overlay span {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
 .btn-remove-receipt {
     position: absolute;
     top: 8px;
@@ -373,6 +430,7 @@ body.offline #mainScreen {
     align-items: center;
     justify-content: center;
     transition: all 0.2s;
+    z-index: 10;
 }
 
 .btn-remove-receipt:hover {
@@ -380,27 +438,111 @@ body.offline #mainScreen {
     transform: scale(1.1);
 }
 
+/* Status dodanego zdjęcia */
+.receipt-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 8px;
+    color: #059669;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.receipt-status i {
+    color: #10B981;
+    font-size: 1rem;
+}
+
+[data-theme="dark"] .receipt-status {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+    color: #34D399;
+}
+
+[data-theme="dark"] .receipt-status i {
+    color: #34D399;
+}
+
+/* Przyciski wyboru zdjęcia (Aparat / Galeria) */
+.receipt-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.receipt-buttons .btn-receipt {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.receipt-buttons .btn-receipt:first-child {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+    color: white;
+    border: none;
+}
+
+.receipt-buttons .btn-receipt:first-child:hover {
+    background: linear-gradient(135deg, #7C3AED, #6D28D9);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+.receipt-buttons .btn-receipt:last-child {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+    color: white;
+    border: none;
+}
+
+.receipt-buttons .btn-receipt:last-child:hover {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.receipt-buttons .btn-receipt i {
+    font-size: 1.1rem;
+}
+
 /* ==========================================
    MINIATURA PARAGONU W TRANSAKCJI
    ========================================== */
 
+.transaction-receipt-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0 0.75rem;
+}
+
 .transaction-receipt {
-    width: 50px;
-    height: 50px;
-    border-radius: 8px;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
     position: relative;
     flex-shrink: 0;
-    margin: 0 0.5rem;
-    border: 2px solid var(--border-color, #E5E7EB);
+    border: 3px solid var(--primary-color, #4F46E5);
     transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
 }
 
 .transaction-receipt:hover {
-    transform: scale(1.1);
+    transform: scale(1.15);
     border-color: var(--primary-color, #4F46E5);
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
 }
 
 .transaction-receipt img {
@@ -415,7 +557,7 @@ body.offline #mainScreen {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(79, 70, 229, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -429,16 +571,33 @@ body.offline #mainScreen {
 
 .transaction-receipt .receipt-overlay i {
     color: white;
-    font-size: 1rem;
+    font-size: 1.25rem;
+}
+
+.receipt-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary-color, #4F46E5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .receipt-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.25rem;
     margin-left: 0.5rem;
+    padding: 0.15rem 0.5rem;
+    background: rgba(79, 70, 229, 0.1);
+    border-radius: 4px;
     color: var(--primary-color, #4F46E5);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.receipt-badge i {
+    font-size: 0.7rem;
 }
 
 /* ==========================================

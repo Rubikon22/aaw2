@@ -249,10 +249,13 @@
         margin-left: 0;
     }
 
+    .transaction-receipt-container {
+        margin: 0.75rem 0;
+    }
+
     .transaction-receipt {
-        width: 60px;
-        height: 60px;
-        margin: 0.5rem 0;
+        width: 70px;
+        height: 70px;
     }
 
     .transaction-actions {
