@@ -23,8 +23,14 @@ Aplikacja PWA do śledzenia wydatków i dochodów. Działa w trybie offline, mo�
 ### Funkcje PWA
 - 📱 **Instalacja na urządzeniu** - działa jak natywna aplikacja
 - 🔌 **Tryb offline** - pełna funkcjonalność bez internetu
-- 📷 **Skaner paragonów** - robienie zdjęć przez kamerę
+- 📷 **Skaner paragonów** - robienie zdjęć przez kamerę z zapisem do transakcji
 - 🔔 **Powiadomienia** - przypomnienia o wydatkach
+- 🧾 **Podgląd paragonów** - miniatura w historii transakcji z możliwością powiększenia
+
+### Interfejs mobilny
+- 📲 **Dolna nawigacja** - szybki dostęp do głównych sekcji
+- ☰ **Menu hamburger** - dostęp do pełnego menu bocznego
+- 📱 **Responsywny design** - optymalizacja dla urządzeń mobilnych
 
 ## Wymagania PWA
 
@@ -151,8 +157,13 @@ Service Worker używa różnych strategii dla różnych typów zasobów:
 ## Natywne funkcje urządzenia
 
 ### 1. Kamera (MediaDevices API)
-- **Lokalizacja**: `js/pwa.js` - metody `openReceiptScanner()`, `startCamera()`, `captureReceipt()`
-- **Użycie**: Skanowanie paragonów w zakładce "Narzędzia"
+- **Lokalizacja**: `js/pwa.js` - metody `openReceiptScanner()`, `startCamera()`, `captureReceipt()`, `openReceiptViewer()`
+- **Użycie**: Skanowanie paragonów przy dodawaniu transakcji
+- **Funkcje**:
+  - Robienie zdjęć paragonów
+  - Zapis zdjęcia wraz z transakcją (base64)
+  - Podgląd miniatur w historii transakcji
+  - Powiększenie paragonu w trybie pełnoekranowym
 - **Implementacja**:
   ```javascript
   navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
@@ -170,12 +181,19 @@ Service Worker używa różnych strategii dla różnych typów zasobów:
 ## Widoki aplikacji
 
 1. **Ekran startowy** - przycisk "Rozpocznij"
-2. **Transakcje** - lista transakcji, filtry, podsumowanie
+2. **Transakcje** - lista transakcji z miniaturami paragonów, filtry, podsumowanie
 3. **Przelewy** - przelewy między kontami
 4. **Narzędzia** - skaner paragonów, powiadomienia, import/eksport
 5. **Raporty** - wykresy, analityka
 6. **Ustawienia** - kategorie, konta, motyw
 7. **Profil** - statystyki użytkownika
+
+### Nawigacja mobilna
+
+Na urządzeniach mobilnych (szerokość < 768px):
+- **Górny header** - tytuł aplikacji + przycisk menu hamburger
+- **Dolna nawigacja** - 5 głównych zakładek (Transakcje, Przelewy, Narzędzia, Raporty, Więcej)
+- **Menu boczne** - pełna nawigacja z dostępem do profilu i wylogowania
 
 ## Testowanie PWA
 
@@ -193,6 +211,9 @@ Service Worker używa różnych strategii dla różnych typów zasobów:
 - [ ] Responsywność na różnych urządzeniach
 - [ ] Powiadomienia działają
 - [ ] Kamera działa
+- [ ] Paragony zapisują się z transakcjami
+- [ ] Podgląd paragonów w historii działa
+- [ ] Nawigacja mobilna działa poprawnie
 
 ## Autor
 

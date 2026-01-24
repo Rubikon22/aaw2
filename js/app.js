@@ -120,14 +120,24 @@ class FinanceApp {
         // Aktualizujemy URL hash
         window.location.hash = tabName;
 
-        // Aktualizujemy aktywny stan w menu
+        // Aktualizujemy aktywny stan w menu bocznym
         document.querySelectorAll('.menu-item').forEach(item => {
             item.classList.remove('active');
         });
 
-        const activeMenuItem = document.querySelector(`[onclick="showTab('${tabName}')"]`);
+        const activeMenuItem = document.querySelector(`.sidebar [onclick="showTab('${tabName}')"]`);
         if (activeMenuItem) {
             activeMenuItem.classList.add('active');
+        }
+
+        // Aktualizujemy aktywny stan w dolnej nawigacji mobilnej
+        document.querySelectorAll('.mobile-nav-item').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        const activeMobileItem = document.querySelector(`.mobile-nav-item[data-tab="${tabName}"]`);
+        if (activeMobileItem) {
+            activeMobileItem.classList.add('active');
         }
 
         // Ładujemy zawartość zakładki
@@ -225,12 +235,17 @@ class FinanceApp {
         const sidePanelTitle = document.getElementById('sidePanelTitle');
         const sidePanelBody = document.getElementById('sidePanelBody');
 
+        // Przy edycji transakcji z paragonem, załaduj istniejące zdjęcie
+        if (type === 'addTransaction' && data && data.receiptImage && window.pwa) {
+            window.pwa.currentReceiptImage = data.receiptImage;
+        }
+
         sidePanelTitle.textContent = title;
         sidePanelBody.innerHTML = this.getSidePanelContent(type, data);
-        
+
         sidePanel.classList.add('open');
         document.body.style.overflow = 'hidden';
-        
+
         // Fokus na pierwszym polu wprowadzania
         setTimeout(() => {
             const firstInput = sidePanelBody.querySelector('input, select, textarea');
@@ -244,6 +259,11 @@ class FinanceApp {
         const sidePanel = document.getElementById('sidePanel');
         sidePanel.classList.remove('open');
         document.body.style.overflow = '';
+
+        // Wyczyść zdjęcie paragonu przy zamknięciu panelu
+        if (window.pwa) {
+            window.pwa.clearReceiptImage();
+        }
     }
 
     getSidePanelContent(type, data) {
@@ -330,6 +350,14 @@ class FinanceApp {
 
                 <div class="form-group">
                     <label>Paragon:</label>
+                    <div id="receiptPreview" class="receipt-preview" ${data && data.receiptImage ? '' : 'style="display: none;"'}>
+                        ${data && data.receiptImage ? `
+                            <img src="${data.receiptImage}" alt="Paragon">
+                            <button type="button" class="btn-remove-receipt" onclick="pwa.removeReceipt()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        ` : ''}
+                    </div>
                     <button type="button" onclick="pwa.openReceiptScanner()" class="btn btn-secondary btn-scanner">
                         <i class="fas fa-camera"></i> Skanuj paragon
                     </button>
@@ -339,6 +367,7 @@ class FinanceApp {
                     ${data ? 'Aktualizuj' : 'Dodaj'} transakcję
                 </button>
                 ${data ? `<input type="hidden" id="transactionId" value="${data.id}">` : ''}
+                ${data && data.receiptImage ? `<input type="hidden" id="existingReceiptImage" value="true">` : ''}
             </form>
         `;
     }
@@ -554,7 +583,19 @@ class FinanceApp {
      */
     submitTransactionForm(event) {
         event.preventDefault();
-        
+
+        // Pobierz zdjęcie paragonu
+        let receiptImage = null;
+        if (window.pwa && window.pwa.getReceiptImage()) {
+            receiptImage = window.pwa.getReceiptImage();
+        } else if (document.getElementById('existingReceiptImage')) {
+            // Zachowaj istniejące zdjęcie przy edycji
+            const previewImg = document.querySelector('#receiptPreview img');
+            if (previewImg) {
+                receiptImage = previewImg.src;
+            }
+        }
+
         const formData = {
             id: document.getElementById('transactionId')?.value || Date.now().toString(),
             type: document.getElementById('transactionType').value,
@@ -563,6 +604,7 @@ class FinanceApp {
             accountId: document.getElementById('transactionAccount').value,
             description: document.getElementById('transactionDescription').value,
             date: document.getElementById('transactionDate').value,
+            receiptImage: receiptImage,
             timestamp: new Date().toISOString()
         };
 
@@ -572,6 +614,11 @@ class FinanceApp {
             } else {
                 window.TransactionsManager.addTransaction(formData);
             }
+        }
+
+        // Wyczyść zdjęcie paragonu po zapisaniu
+        if (window.pwa) {
+            window.pwa.clearReceiptImage();
         }
 
         this.closeSidePanel();
@@ -715,6 +762,8 @@ class FinanceApp {
 /** Nawigacja do zakładki */
 function showTab(tabName) {
     app.showTab(tabName);
+    // Zamknij menu mobilne po wyborze zakładki
+    closeMobileMenu();
 }
 
 /** Otwarcie panelu bocznego */
@@ -747,6 +796,32 @@ function selectFormat(format) {
         option.classList.remove('selected');
     });
     event.target.closest('.format-option').classList.add('selected');
+}
+
+/** Otwórz/zamknij menu mobilne */
+function toggleMobileMenu() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+
+    // Zablokuj scrollowanie body gdy menu jest otwarte
+    if (sidebar.classList.contains('open')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = '';
+    }
+}
+
+/** Zamknij menu mobilne */
+function closeMobileMenu() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+    document.body.style.overflow = '';
 }
 
 // ==========================================

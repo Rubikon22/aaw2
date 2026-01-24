@@ -511,6 +511,9 @@ class PWA {
     usePhoto() {
         if (!this.capturedImageData) return;
 
+        // Zapisz zdjęcie do późniejszego użycia przy zapisie transakcji
+        this.currentReceiptImage = this.capturedImageData;
+
         // Zamknij skaner
         this.closeReceiptScanner();
 
@@ -522,13 +525,92 @@ class PWA {
             setTimeout(() => {
                 const receiptPreview = document.getElementById('receiptPreview');
                 if (receiptPreview) {
-                    receiptPreview.innerHTML = `<img src="${this.capturedImageData}" alt="Paragon">`;
+                    receiptPreview.innerHTML = `
+                        <img src="${this.capturedImageData}" alt="Paragon">
+                        <button type="button" class="btn-remove-receipt" onclick="pwa.removeReceipt()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
                     receiptPreview.style.display = 'block';
                 }
             }, 300);
         }
 
         this.showToast('Zdjęcie paragonu dodane do transakcji');
+    }
+
+    /**
+     * Usuń zdjęcie paragonu
+     */
+    removeReceipt() {
+        this.currentReceiptImage = null;
+        const receiptPreview = document.getElementById('receiptPreview');
+        if (receiptPreview) {
+            receiptPreview.innerHTML = '';
+            receiptPreview.style.display = 'none';
+        }
+
+        // Usuń również hidden input z informacją o istniejącym zdjęciu
+        const existingReceiptInput = document.getElementById('existingReceiptImage');
+        if (existingReceiptInput) {
+            existingReceiptInput.remove();
+        }
+
+        this.showToast('Zdjęcie paragonu usunięte');
+    }
+
+    /**
+     * Pobierz aktualne zdjęcie paragonu
+     */
+    getReceiptImage() {
+        return this.currentReceiptImage || null;
+    }
+
+    /**
+     * Wyczyść aktualne zdjęcie paragonu
+     */
+    clearReceiptImage() {
+        this.currentReceiptImage = null;
+    }
+
+    /**
+     * Otwórz podgląd paragonu w pełnym ekranie
+     */
+    openReceiptViewer(imageData) {
+        const modal = document.createElement('div');
+        modal.id = 'receiptViewerModal';
+        modal.className = 'receipt-viewer-modal';
+        modal.innerHTML = `
+            <div class="receipt-viewer-container">
+                <div class="receipt-viewer-header">
+                    <h3><i class="fas fa-receipt"></i> Paragon</h3>
+                    <button class="close-viewer" onclick="pwa.closeReceiptViewer()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="receipt-viewer-content">
+                    <img src="${imageData}" alt="Paragon" onclick="event.stopPropagation()">
+                </div>
+            </div>
+        `;
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                this.closeReceiptViewer();
+            }
+        });
+
+        document.body.appendChild(modal);
+    }
+
+    /**
+     * Zamknij podgląd paragonu
+     */
+    closeReceiptViewer() {
+        const modal = document.getElementById('receiptViewerModal');
+        if (modal) {
+            modal.remove();
+        }
     }
 
     /**

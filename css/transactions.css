@@ -190,23 +190,73 @@
     font-size: 0.9rem;
 }
 
+/* Transakcja z paragonem */
+.transaction-item.has-receipt {
+    position: relative;
+}
+
+.transaction-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: 1rem;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+}
+
+.btn-icon.edit:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-icon.delete:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
 @media (max-width: 768px) {
     .transaction-filters {
         grid-template-columns: 1fr;
         gap: 1rem;
     }
-    
+
     .dashboard-cards {
         grid-template-columns: 1fr;
     }
-    
+
     .transaction-item {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.5rem;
     }
-    
+
     .transaction-date {
         margin-left: 0;
+    }
+
+    .transaction-receipt {
+        width: 60px;
+        height: 60px;
+        margin: 0.5rem 0;
+    }
+
+    .transaction-actions {
+        margin-left: 0;
+        margin-top: 0.5rem;
     }
 }

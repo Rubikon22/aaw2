@@ -107,10 +107,46 @@
                 </div>
             </nav>
 
+            <!-- Overlay dla menu mobilnego -->
+            <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeMobileMenu()"></div>
+
             <!-- Główna zawartość -->
             <main class="main-content">
+                <!-- Mobilny header -->
+                <header class="mobile-header">
+                    <button id="mobileMenuBtn" class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="mobile-title">Finanse</h1>
+                    <div class="mobile-header-spacer"></div>
+                </header>
+
                 <div id="tabContent"></div>
             </main>
+
+            <!-- Dolna nawigacja mobilna -->
+            <nav class="mobile-nav">
+                <a href="#" onclick="showTab('transactions')" class="mobile-nav-item active" data-tab="transactions">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Transakcje</span>
+                </a>
+                <a href="#" onclick="showTab('transfers')" class="mobile-nav-item" data-tab="transfers">
+                    <i class="fas fa-arrow-right-arrow-left"></i>
+                    <span>Przelewy</span>
+                </a>
+                <a href="#" onclick="showTab('tools')" class="mobile-nav-item" data-tab="tools">
+                    <i class="fas fa-tools"></i>
+                    <span>Narzędzia</span>
+                </a>
+                <a href="#" onclick="showTab('reports')" class="mobile-nav-item" data-tab="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Raporty</span>
+                </a>
+                <a href="#" onclick="showTab('settings')" class="mobile-nav-item" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Więcej</span>
+                </a>
+            </nav>
 
             <!-- Ukryte szablony -->
             <div style="display: none;">

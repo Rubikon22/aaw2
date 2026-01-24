@@ -42,8 +42,18 @@ class TransactionsManager {
 
         const date = new Date(transaction.date).toLocaleDateString('pl-PL');
 
+        // Miniatura paragonu (jeśli istnieje)
+        const receiptThumbnail = transaction.receiptImage ? `
+            <div class="transaction-receipt" onclick="TransactionsManager.viewReceipt('${transaction.id}')" title="Pokaż paragon">
+                <img src="${transaction.receiptImage}" alt="Paragon">
+                <div class="receipt-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+        ` : '';
+
         return `
-            <div class="transaction-item" data-id="${transaction.id}">
+            <div class="transaction-item ${transaction.receiptImage ? 'has-receipt' : ''}" data-id="${transaction.id}">
                 <div class="transaction-info">
                     <div class="transaction-icon ${typeClass}">
                         <i class="${typeIcon}"></i>
@@ -53,9 +63,11 @@ class TransactionsManager {
                         <p>
                             <i class="${categoryIcon}"></i> ${categoryName} •
                             <i class="fas fa-credit-card"></i> ${accountName}
+                            ${transaction.receiptImage ? '<span class="receipt-badge"><i class="fas fa-receipt"></i></span>' : ''}
                         </p>
                     </div>
                 </div>
+                ${receiptThumbnail}
                 <div class="transaction-amount ${typeClass}">${amount} zł</div>
                 <div class="transaction-date">${date}</div>
                 <div class="transaction-actions">
@@ -70,6 +82,18 @@ class TransactionsManager {
                 </div>
             </div>
         `;
+    }
+
+    /**
+     * Otwórz podgląd paragonu
+     */
+    static viewReceipt(transactionId) {
+        const transactions = Storage.getTransactions();
+        const transaction = transactions.find(t => t.id === transactionId);
+
+        if (transaction && transaction.receiptImage && window.pwa) {
+            window.pwa.openReceiptViewer(transaction.receiptImage);
+        }
     }
 
     static getEmptyState() {

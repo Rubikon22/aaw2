@@ -343,16 +343,180 @@ body.offline #mainScreen {
     box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
 }
 
-#receiptPreview {
+#receiptPreview,
+.receipt-preview {
     margin-bottom: 1rem;
     border-radius: 8px;
     overflow: hidden;
     display: none;
+    position: relative;
 }
 
-#receiptPreview img {
+#receiptPreview img,
+.receipt-preview img {
     width: 100%;
     border-radius: 8px;
+}
+
+.btn-remove-receipt {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.9);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-remove-receipt:hover {
+    background: #DC2626;
+    transform: scale(1.1);
+}
+
+/* ==========================================
+   MINIATURA PARAGONU W TRANSAKCJI
+   ========================================== */
+
+.transaction-receipt {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    margin: 0 0.5rem;
+    border: 2px solid var(--border-color, #E5E7EB);
+    transition: all 0.2s ease;
+}
+
+.transaction-receipt:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-color, #4F46E5);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.transaction-receipt img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.transaction-receipt .receipt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.transaction-receipt:hover .receipt-overlay {
+    opacity: 1;
+}
+
+.transaction-receipt .receipt-overlay i {
+    color: white;
+    font-size: 1rem;
+}
+
+.receipt-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.5rem;
+    color: var(--primary-color, #4F46E5);
+    font-size: 0.8rem;
+}
+
+/* ==========================================
+   MODAL PODGLĄDU PARAGONU
+   ========================================== */
+
+.receipt-viewer-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.receipt-viewer-container {
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    margin: 1rem;
+}
+
+.receipt-viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: rgba(31, 41, 55, 0.9);
+    border-radius: 12px 12px 0 0;
+    color: white;
+}
+
+.receipt-viewer-header h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.close-viewer {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.2s;
+}
+
+.close-viewer:hover {
+    color: #EF4444;
+}
+
+.receipt-viewer-content {
+    flex: 1;
+    overflow: auto;
+    background: #111827;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.receipt-viewer-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
 /* ==========================================
@@ -391,6 +555,26 @@ body.offline #mainScreen {
     .offline-indicator {
         font-size: 0.75rem;
         padding: 0.5rem;
+    }
+
+    /* Modal podglądu paragonu na mobile */
+    .receipt-viewer-container {
+        margin: 0;
+        max-width: none;
+        max-height: none;
+        height: 100%;
+    }
+
+    .receipt-viewer-header {
+        border-radius: 0;
+    }
+
+    .receipt-viewer-content {
+        border-radius: 0;
+    }
+
+    .receipt-viewer-content img {
+        max-height: 80vh;
     }
 }
 
