@@ -7,9 +7,9 @@
  * 3. Stale While Revalidate - dla czcionek i obrazów zewnętrznych
  */
 
-const CACHE_NAME = 'wydatki-pwa-v2';
-const STATIC_CACHE = 'wydatki-static-v2';
-const DYNAMIC_CACHE = 'wydatki-dynamic-v2';
+const CACHE_NAME = 'wydatki-pwa-v3';
+const STATIC_CACHE = 'wydatki-static-v3';
+const DYNAMIC_CACHE = 'wydatki-dynamic-v3';
 
 // Zasoby do buforowania podczas instalacji (Cache First)
 const STATIC_ASSETS = [
